@@ -3,13 +3,14 @@
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
 import { stripLocale } from "@/lib/i18n/config";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   flushAnalyticsQueue,
   trackPageview,
   UMAMI_DOMAINS,
   UMAMI_SCRIPT_URL,
   UMAMI_WEBSITE_ID,
+  whenEngaged,
 } from "@/lib/analytics";
 
 /** Query parameters that describe what someone is looking at. `page` (Load more depth) and
@@ -54,12 +55,25 @@ export function UmamiAnalytics() {
   // Shared lists carry card ids in the URL; report the page, not the ids.
   const url = stripLocale(pathname) === "/favorites/shared" ? pathname : `${pathname}${query ? `?${query}` : ""}`;
 
+  // The script loads, and the view is reported, only once the visitor is engaged (whenEngaged):
+  // scrapers that leave within a second neither fetch it nor count. Views wait in the queue
+  // until the script's onLoad flushes them.
+  const [engaged, setEngaged] = useState(false);
+
   useEffect(() => {
     applyOptOutSwitch();
-    trackPageview(url);
   }, [url]);
 
-  if (!UMAMI_WEBSITE_ID) return null;
+  useEffect(
+    () =>
+      whenEngaged(() => {
+        setEngaged(true);
+        trackPageview(url);
+      }),
+    [url],
+  );
+
+  if (!UMAMI_WEBSITE_ID || !engaged) return null;
 
   return (
     <Script
