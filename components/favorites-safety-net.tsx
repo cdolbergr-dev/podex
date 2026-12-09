@@ -12,6 +12,7 @@ import {
   readOwnedCards,
   writeFavoriteLists,
 } from "@/lib/favorites-storage";
+import { whenEngaged } from "@/lib/analytics";
 import { requestPersistentStorage } from "@/lib/storage-persistence";
 
 const ENDPOINT = "/api/favorites/backup";
@@ -76,17 +77,22 @@ export function FavoritesSafetyNet() {
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     let cancelled = false;
+    let stopWaiting = () => {};
     const mirrorSoon = () => {
       clearTimeout(timer);
       timer = setTimeout(() => void mirrorToServer().catch(() => undefined), 1200);
     };
 
     if (!hasStoredFavorites() || restoreAttempt) {
-      restoreFromServerOnce()
-        .then((count) => {
-          if (!cancelled && count > 0) setRestoredCount(count);
-        })
-        .catch(() => undefined);
+      // Waits for a real visitor: scrapers that leave within a second would otherwise make
+      // every page load call the server (~120k calls a week from December 2026's bot wave).
+      stopWaiting = whenEngaged(() => {
+        restoreFromServerOnce()
+          .then((count) => {
+            if (!cancelled && count > 0) setRestoredCount(count);
+          })
+          .catch(() => undefined);
+      });
     } else if (!mirroredThisSession()) {
       // Once per visit: make sure a copy exists and renew the cookie's lifetime.
       mirrorSoon();
@@ -95,6 +101,7 @@ export function FavoritesSafetyNet() {
     window.addEventListener(FAVORITES_CHANGE_EVENT, mirrorSoon);
     return () => {
       cancelled = true;
+      stopWaiting();
       clearTimeout(timer);
       window.removeEventListener(FAVORITES_CHANGE_EVENT, mirrorSoon);
     };
