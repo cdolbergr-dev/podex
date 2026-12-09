@@ -6,6 +6,7 @@ import { createContext, useContext, useMemo, type ComponentProps, type ReactNode
 import { DEFAULT_LOCALE, localizePath, type Locale } from "@/lib/i18n/config";
 import { dictionaries } from "@/lib/i18n/dictionaries";
 import { DEFAULT_LIST_NAME } from "@/lib/favorites-storage";
+import { useEngaged } from "@/lib/engagement";
 import { formatCount, formatReleaseDate } from "@/lib/format";
 
 const LocaleContext = createContext<Locale>(DEFAULT_LOCALE);
@@ -32,10 +33,21 @@ export function useI18n() {
   );
 }
 
+/**
+ * Link prefetching waits for an engaged visitor (see whenEngaged): every page shows a dozen or
+ * more links, and prefetching them all for scrapers that leave within a second was most of the
+ * site's server traffic in December 2026.
+ */
+export function useEngagedPrefetch(prefetch: ComponentProps<typeof Link>["prefetch"]) {
+  return useEngaged() ? prefetch : false;
+}
+
 /** next/link that keeps the visitor in their language. Pass site paths without a prefix. */
-export function LocaleLink({ href, ...props }: ComponentProps<typeof Link>) {
+export function LocaleLink({ href, prefetch, ...props }: ComponentProps<typeof Link>) {
   const { href: localize } = useI18n();
-  return <Link href={typeof href === "string" ? localize(href) : href} {...props} />;
+  return (
+    <Link href={typeof href === "string" ? localize(href) : href} prefetch={useEngagedPrefetch(prefetch)} {...props} />
+  );
 }
 
 /** useRouter whose push/replace/prefetch add the current language prefix to site paths. */

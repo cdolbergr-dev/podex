@@ -40,49 +40,6 @@ export function flushAnalyticsQueue() {
   for (const call of queue.splice(0)) call(umami);
 }
 
-/** How long a page must be visible before a visit counts without any interaction. */
-const ENGAGED_AFTER_MS = 2000;
-const ENGAGEMENT_EVENTS = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
-
-let engaged = false;
-
-/**
- * Runs `callback` once the visitor has shown they are a person: the page has been visible for
- * two seconds, or they scrolled, clicked, tapped or typed. Scraper networks load one page and
- * leave within a second (from 2026-12-06 they made ~25k "visits" a day with 0 s duration), so
- * they are never counted. Browsers that report automation (navigator.webdriver) never count.
- * Once a visitor is engaged, later page views count at once. Returns a cleanup function.
- */
-export function whenEngaged(callback: () => void): () => void {
-  if (typeof window === "undefined" || navigator.webdriver) return () => {};
-  if (engaged) {
-    callback();
-    return () => {};
-  }
-
-  let timer: number | undefined;
-  const engage = () => {
-    cleanup();
-    engaged = true;
-    callback();
-  };
-  // The two seconds only run while the tab is visible (prerendered or background tabs wait).
-  const onVisibility = () => {
-    window.clearTimeout(timer);
-    if (document.visibilityState === "visible") timer = window.setTimeout(engage, ENGAGED_AFTER_MS);
-  };
-  function cleanup() {
-    window.clearTimeout(timer);
-    document.removeEventListener("visibilitychange", onVisibility);
-    for (const type of ENGAGEMENT_EVENTS) window.removeEventListener(type, engage, { capture: true });
-  }
-
-  document.addEventListener("visibilitychange", onVisibility);
-  for (const type of ENGAGEMENT_EVENTS) window.addEventListener(type, engage, { capture: true, passive: true });
-  onVisibility();
-  return cleanup;
-}
-
 /** A page view for `url` (path plus the query parameters worth reporting). */
 export function trackPageview(url: string) {
   withUmami((umami) => umami.track((base) => ({ ...base, url })));

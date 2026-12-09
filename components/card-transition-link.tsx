@@ -1,6 +1,6 @@
 "use client";
 
-import { useI18n, useLocaleRouter } from "@/components/i18n-provider";
+import { useEngagedPrefetch, useI18n, useLocaleRouter } from "@/components/i18n-provider";
 import Link from "next/link";
 import { flushSync } from "react-dom";
 import type { ComponentProps } from "react";
@@ -36,6 +36,7 @@ export function CardTransitionLink({
   href,
   onClick,
   transitionCard,
+  prefetch,
   ...props
 }: CardTransitionLinkProps) {
   const router = useLocaleRouter();
@@ -45,6 +46,7 @@ export function CardTransitionLink({
   return (
     <Link
       href={typeof href === "string" ? localize(href) : href}
+      prefetch={useEngagedPrefetch(prefetch)}
       {...props}
       onClick={(event) => {
         onClick?.(event);

@@ -12,7 +12,7 @@ import {
   readOwnedCards,
   writeFavoriteLists,
 } from "@/lib/favorites-storage";
-import { whenEngaged } from "@/lib/analytics";
+import { whenEngaged } from "@/lib/engagement";
 import { requestPersistentStorage } from "@/lib/storage-persistence";
 
 const ENDPOINT = "/api/favorites/backup";

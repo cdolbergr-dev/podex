@@ -10,8 +10,8 @@ import {
   UMAMI_DOMAINS,
   UMAMI_SCRIPT_URL,
   UMAMI_WEBSITE_ID,
-  whenEngaged,
 } from "@/lib/analytics";
+import { whenEngaged } from "@/lib/engagement";
 
 /** Query parameters that describe what someone is looking at. `page` (Load more depth) and
  *  `return` (where a card closes back to) are left out so they don't create extra views. */
