@@ -10,7 +10,12 @@ import { languageAlternates } from "@/lib/i18n/alternates";
 import { getDictionary, getLocale } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { alternates: languageAlternates(await getLocale(), "/") };
+  const [locale, t] = await Promise.all([getLocale(), getDictionary()]);
+  return {
+    // The start page carries the full, descriptive title instead of the bare brand name.
+    title: { absolute: t.meta.homeTitle },
+    alternates: languageAlternates(locale, "/"),
+  };
 }
 
 export default async function HomePage({

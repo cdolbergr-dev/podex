@@ -3,12 +3,18 @@ import type { Dictionary } from "@/lib/i18n/dictionaries/en";
 /** Danish UI text. Card data (names, game text, rarities) stays in English. */
 const da: Dictionary = {
   meta: {
-    description: "Et roligt katalog til at gennemse Pokémon-kort og gemme dem, du vil vende tilbage til.",
+    /** Search-result title for the start page (used as is, without the " · Podex" suffix). */
+    homeTitle: "Podex – Udforsk alle Pokémon-kort, sæt og illustratorer",
+    description: "Udforsk Pokémon-kortenes verden: alle sæt fra Base Set til i dag, kunstnerne bag tegningerne og hver Pokémons historie. Gem favoritter og byg din samling.",
+    setsMetaTitle: "Alle Pokémon TCG-sæt – komplette kortlister",
+    pokemonMetaTitle: "Pokémon-kort efter Pokémon – alle kort efter Pokédex-nummer",
+    artistsMetaTitle: "Pokémon-kortillustratorer – find kort efter kunstner",
+    scanMetaTitle: "Pokémon-kortscanner – genkend kort med kameraet",
     headlineLead: "Alle kort.",
     headlineRest: "Dine favoritter.",
     tagline: "Udforsk Pokémon-kortenes verden.",
     setsTitle: "Sæt",
-    setsDescription: "Gennemse Pokémon-kortenes udvidelser.",
+    setsDescription: "Alle Pokémon TCG-udvidelser fra Base Set til den nyeste, med komplette kortlister, udgivelsesdatoer og antal kort.",
     favoritesTitle: "Favoritter",
     favoritesDescription: "Kort gemt i denne browser.",
     sharedTitle: "Delte favoritter",
@@ -18,9 +24,9 @@ const da: Dictionary = {
     cardNotFoundTitle: "Kortet blev ikke fundet",
     cardTitleFallback: "Kort",
     cardDescription: (name, set, rarity) => `${name} fra ${set}${rarity ? ` · ${rarity}` : ""}.`,
-    cardTitle: (name, number, set) => `${name} ${number} (${set}) – pris og detaljer`,
+    cardTitle: (name, number, set) => `${name} ${number} (${set}) – artwork og kortdetaljer`,
     cardPageDescription: (name, number, set, rarity) =>
-      `${name} ${number} fra ${set}${rarity ? ` · ${rarity}` : ""}. Se aktuel markedspris, kortdetaljer og artwork.`,
+      `${name} ${number} fra ${set}${rarity ? ` · ${rarity}` : ""}. Se artwork, illustrator og alle kortets detaljer, og gem det blandt dine favoritter.`,
     ogCardAlt: "Pokémon-kort på Podex",
   },
   nav: {
@@ -161,7 +167,7 @@ const da: Dictionary = {
       `${name} har været på ${cards} kort i ${sets} sæt siden ${first}${year ? ` (${year})` : ""}, tegnet af ${artists} forskellige illustratorer.`,
     title: "Pokémon",
     intro: "Alle Pokémon med deres kort, efter Pokédex-nummer.",
-    description: "Find Pokémon-kort efter Pokémon, fra Bulbasaur og frem.",
+    description: "Find alle kort med din yndlings-Pokémon, fra Bulbasaur og frem, sorteret efter Pokédex-nummer.",
     count: (count) => `${count} Pokémon`,
     filterLabel: "Find en Pokémon",
     filterPlaceholder: "Navn eller nummer",
@@ -193,7 +199,7 @@ const da: Dictionary = {
     mostDrawn: "Tegner oftest",
     title: "Illustratorer",
     intro: "Kunstnerne bag kortene.",
-    description: "Find Pokémon-kort efter de kunstnere, der har tegnet dem.",
+    description: "Find Pokémon-kort efter de kunstnere, der har tegnet dem – fra Ken Sugimori og Mitsuhiro Arita til nutidens illustratorer.",
     count: (count) => `${count} illustratorer`,
     filterLabel: "Find en illustrator",
     filterPlaceholder: "Navn",

@@ -13,7 +13,7 @@ import { getSets } from "@/lib/tcg/service";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [locale, t] = await Promise.all([getLocale(), getDictionary()]);
-  return { title: t.meta.setsTitle, description: t.meta.setsDescription, alternates: languageAlternates(locale, "/sets") };
+  return { title: t.meta.setsMetaTitle, description: t.meta.setsDescription, alternates: languageAlternates(locale, "/sets") };
 }
 
 export default async function SetsPage() {

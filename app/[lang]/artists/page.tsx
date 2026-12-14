@@ -13,7 +13,7 @@ import { catalogErrorMessage } from "@/lib/tcg/errors";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [locale, t] = await Promise.all([getLocale(), getDictionary()]);
-  return { title: t.artists.title, description: t.artists.description, alternates: languageAlternates(locale, "/artists") };
+  return { title: t.meta.artistsMetaTitle, description: t.artists.description, alternates: languageAlternates(locale, "/artists") };
 }
 
 export default async function ArtistsPage() {

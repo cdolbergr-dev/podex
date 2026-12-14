@@ -5,12 +5,18 @@ const cartas = (n: number) => (n === 1 ? "carta" : "cartas");
 /** Spanish UI text. Card data (names, game text, rarities) stays in English. */
 const es: Dictionary = {
   meta: {
-    description: "Un catálogo tranquilo para explorar cartas Pokémon y guardar las que quieras volver a ver.",
+    /** Search-result title for the start page (used as is, without the " · Podex" suffix). */
+    homeTitle: "Podex – Explora cada carta Pokémon, expansión y artista",
+    description: "Explora el mundo de las cartas Pokémon: cada expansión desde Base Set, los artistas detrás de cada ilustración y la historia de cada Pokémon. Guarda tus favoritas.",
+    setsMetaTitle: "Todas las expansiones de Pokémon TCG – listas completas",
+    pokemonMetaTitle: "Cartas Pokémon por Pokémon – todas por número de la Pokédex",
+    artistsMetaTitle: "Artistas de cartas Pokémon – cartas por ilustrador",
+    scanMetaTitle: "Escáner de cartas Pokémon – identifica cartas con la cámara",
     headlineLead: "Cada carta.",
     headlineRest: "Tus favoritas.",
     tagline: "Descubre el mundo de las cartas Pokémon.",
     setsTitle: "Expansiones",
-    setsDescription: "Explora las expansiones de cartas Pokémon.",
+    setsDescription: "Todas las expansiones de Pokémon TCG, desde Base Set hasta la más reciente, con listas completas de cartas, fechas de salida y número de cartas.",
     favoritesTitle: "Favoritas",
     favoritesDescription: "Cartas guardadas en este navegador.",
     sharedTitle: "Favoritas compartidas",
@@ -20,9 +26,9 @@ const es: Dictionary = {
     cardNotFoundTitle: "Carta no encontrada",
     cardTitleFallback: "Carta",
     cardDescription: (name, set, rarity) => `${name} de ${set}${rarity ? ` · ${rarity}` : ""}.`,
-    cardTitle: (name, number, set) => `${name} ${number} (${set}) – precio y detalles`,
+    cardTitle: (name, number, set) => `${name} ${number} (${set}) – ilustración y detalles`,
     cardPageDescription: (name, number, set, rarity) =>
-      `${name} ${number} de ${set}${rarity ? ` · ${rarity}` : ""}. Consulta el precio de mercado actual, los detalles y la ilustración.`,
+      `${name} ${number} de ${set}${rarity ? ` · ${rarity}` : ""}. Descubre la ilustración, el artista y todos los detalles de la carta, y guárdala en tus favoritas.`,
     ogCardAlt: "Carta Pokémon en Podex",
   },
   nav: {
@@ -168,7 +174,7 @@ const es: Dictionary = {
       `${name} ha aparecido en ${cards} cartas de ${sets} expansiones desde ${first}${year ? ` (${year})` : ""}, dibujado por ${artists} artistas distintos.`,
     title: "Pokémon",
     intro: "Todos los Pokémon con sus cartas, por número de la Pokédex.",
-    description: "Explora cartas Pokémon por Pokémon, desde Bulbasaur en adelante.",
+    description: "Encuentra todas las cartas de tu Pokémon favorito, desde Bulbasaur en adelante, ordenadas por número de la Pokédex.",
     count: (count) => `${count} Pokémon`,
     filterLabel: "Buscar un Pokémon",
     filterPlaceholder: "Nombre o número",
@@ -200,7 +206,7 @@ const es: Dictionary = {
     mostDrawn: "Dibuja más a menudo",
     title: "Artistas",
     intro: "Los ilustradores detrás de las cartas.",
-    description: "Explora cartas Pokémon por los artistas que las ilustraron.",
+    description: "Explora cartas Pokémon por los artistas que las ilustraron, desde Ken Sugimori y Mitsuhiro Arita hasta los ilustradores de hoy.",
     count: (count) => `${count} artistas`,
     filterLabel: "Buscar un artista",
     filterPlaceholder: "Nombre del artista",

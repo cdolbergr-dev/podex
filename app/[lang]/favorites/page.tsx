@@ -13,6 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title: t.meta.favoritesTitle,
     description: t.meta.favoritesDescription,
     alternates: languageAlternates(locale, "/favorites"),
+    // Personal to each browser, like the collection: keep it out of search results.
+    robots: { index: false },
   };
 }
 

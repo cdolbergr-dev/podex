@@ -7,7 +7,7 @@ import { getDictionary, getLocale } from "@/lib/i18n/server";
 export async function generateMetadata(): Promise<Metadata> {
   const [locale, t] = await Promise.all([getLocale(), getDictionary()]);
   return {
-    title: t.scan.title,
+    title: t.meta.scanMetaTitle,
     description: t.scan.description,
     alternates: languageAlternates(locale, "/scan"),
   };

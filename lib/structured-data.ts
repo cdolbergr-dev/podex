@@ -44,6 +44,8 @@ export function websiteJsonLd(locale: Locale, t: Dictionary): Json {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: brand.name,
+    // Helps Google show "Podex" as the site name in results.
+    alternateName: ["Podex Cards", "podexcards.com"],
     url: absolute(locale, "/"),
     description: t.meta.description,
     inLanguage: locale,

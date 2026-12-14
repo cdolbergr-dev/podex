@@ -23,6 +23,8 @@ export async function CardOfTheDay() {
   return (
     <section
       aria-labelledby="card-of-the-day"
+      // Changes daily: Google shouldn't quote it as the site's description in search results.
+      data-nosnippet=""
       className="flex min-h-[138px] gap-4 rounded-2xl border border-border bg-surface p-3 sm:min-h-[168px] sm:gap-5 sm:p-4 lg:w-[28rem]"
     >
       <LocaleLink href={cardHref} className="relative aspect-[63/88] w-20 shrink-0 overflow-hidden rounded-md bg-art sm:w-24">

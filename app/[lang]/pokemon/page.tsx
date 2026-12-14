@@ -13,7 +13,7 @@ import { catalogErrorMessage } from "@/lib/tcg/errors";
 
 export async function generateMetadata(): Promise<Metadata> {
   const [locale, t] = await Promise.all([getLocale(), getDictionary()]);
-  return { title: t.pokemon.title, description: t.pokemon.description, alternates: languageAlternates(locale, "/pokemon") };
+  return { title: t.meta.pokemonMetaTitle, description: t.pokemon.description, alternates: languageAlternates(locale, "/pokemon") };
 }
 
 export default async function PokemonIndexPage() {
